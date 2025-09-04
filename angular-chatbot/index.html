@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ctrl+alt+react Chatbot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(to bottom right, #f5f7fa, #e4e8f0);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #202124;
+    }
+    
+    .app-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    
+    .chat-header {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+    
+    .logo-container {
+      margin-right: 1rem;
+    }
+    
+    .logo {
+      height: 2.5rem;
+      width: auto;
+      border-radius: 50%;
+    }
+    
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1a73e8;
+    }
+    
+    .chat-window {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #5f6368;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .input-bar {
+      background-color: white;
+      padding: 1rem;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    .input-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #f1f3f4;
+      border-radius: 1.5rem;
+      padding: 0.5rem 1rem;
+    }
+    
+    .input-actions {
+      display: flex;
+      align-items: center;
+    }
+    
+    .action-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5f6368;
+      transition: background-color 0.2s;
+    }
+    
+    .message-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.5rem;
+      font-size: 1rem;
+      outline: none;
+      color: #202124;
+    }
+    
+    .send-button {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .message-container {
+      display: flex;
+      flex-direction: column;
+      max-width: 70%;
+      margin-bottom: 1rem;
+    }
+    
+    .user-message {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    
+    .bot-message {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    
+    .message-bubble {
+      padding: 0.75rem 1rem;
+      border-radius: 1.25rem;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+    
+    .user-message .message-bubble {
+      background-color: #1a73e8;
+      color: white;
+      border-bottom-right-radius: 0.25rem;
+    }
+    
+    .bot-message .message-bubble {
+      background-color: white;
+      color: #202124;
+      border-bottom-left-radius: 0.25rem;
+    }
+    
+    .message-time {
+      font-size: 0.75rem;
+      color: #5f6368;
+      margin-top: 0.25rem;
+    }
+    
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="chat-header">
+      <div class="logo-container">
+        <img src="assets/logo.jpeg" alt="ctrl+alt+react logo" class="logo">
+      </div>
+      <div class="brand-name">
+        <span class="brand-text">ctrl+alt+react</span>
+      </div>
+    </header>
+    
+    <div class="chat-window">
+      <div class="empty-state">
+        <div class="empty-icon">💬</div>
+        <h2>Start a conversation</h2>
+        <p>Type a message to begin chatting with the AI assistant.</p>
+      </div>
+      
+      <!-- Messages will be displayed here -->
+      <!--
+      <div class="message-container bot-message">
+        <div class="message-bubble">
+          <div class="message-text">Hello! How can I help you today?</div>
+        </div>
+        <div class="message-time">3:45 PM</div>
+      </div>
+      
+      <div class="message-container user-message">
+        <div class="message-bubble">
+          <div class="message-text">Hi! I have a question about Angular.</div>
+        </div>
+        <div class="message-time">3:46 PM</div>
+      </div>
+      -->
+    </div>
+    
+    <div class="input-bar">
+      <form class="input-form">
+        <div class="input-actions left">
+          <button type="button" class="action-button">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
+              <path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T520-520v-240q0-17-11.5-28.5T480-800q-17 0-28.5 11.5T440-760v240q0 17 11.5 28.5T480-480Zm-160 280v-83q0-33 23.5-56.5T400-363q31-1 52.5-10.5T480-401q8 15 26.5 26.5T560-363q33 0 56.5 23.5T640-283v83H320Zm80-80h160v-3q0-7-4.5-11.5T544-443h-33q-5 0-9-4t-4-9q0-17-11.5-28.5T458-496q-17 0-28.5 11.5T418-456q0 5-4 9t-9 4h-33q-7 0-11.5 4.5T356-427v3Zm80-280Z"/>
+            </svg>
+          </button>
+          <button type="button" class="action-button">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
+              <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-9-18-9t-18 9l-54 81-54-81q-6-9-18-9t-18 9L296-322q-8 10-2 21t18 11Z"/>
+            </svg>
+          </button>
+        </div>
+        
+        <input
+          type="text"
+          placeholder="Type a message..."
+          class="message-input"
+        >
+        
+        <div class="input-actions right">
+          <button 
+            type="submit" 
+            class="send-button"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="white">
+              <path d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Simple script to add basic interactivity
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.querySelector('.input-form');
+      const input = document.querySelector('.message-input');
+      const chatWindow = document.querySelector('.chat-window');
+      const emptyState = document.querySelector('.empty-state');
+      const apiUrl = 'http://localhost:5000/api/chat';
+      
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const message = input.value.trim();
+        
+        if (message) {
+          // Remove empty state if it exists
+          if (emptyState) {
+            emptyState.remove();
+          }
+          
+          // Add user message
+          addMessage(message, true);
+          
+          // Clear input
+          input.value = '';
+          
+          // Set up loading indicator
+          const loadingContainer = document.createElement('div');
+          loadingContainer.className = 'message-container bot-message loading-message';
+          loadingContainer.innerHTML = `
+            <div class="message-bubble">
+              <div class="message-text">
+                <div style="display: flex; gap: 4px; justify-content: center;">
+                  <div style="width: 8px; height: 8px; background: #5f6368; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; animation-delay: -0.32s;"></div>
+                  <div style="width: 8px; height: 8px; background: #5f6368; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; animation-delay: -0.16s;"></div>
+                  <div style="width: 8px; height: 8px; background: #5f6368; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both;"></div>
+                </div>
+              </div>
+            </div>
+          `;
+          chatWindow.appendChild(loadingContainer);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+          
+          // Make API call to the backend
+          fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message }),
+          })
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
+          .then(data => {
+            // Remove loading indicator
+            document.querySelector('.loading-message')?.remove();
+            
+            // Process and add bot response from the API
+            const processedResponse = processResponse(data.response);
+            addMessage(processedResponse, false);
+          })
+          .catch(error => {
+            // Remove loading indicator
+            document.querySelector('.loading-message')?.remove();
+            
+            console.error('Error calling chat API:', error);
+            addMessage('Sorry, I encountered an error while processing your request.', false);
+          });
+        }
+      });
+      
+      function addMessage(text, isUser) {
+        const container = document.createElement('div');
+        container.className = `message-container ${isUser ? 'user-message' : 'bot-message'}`;
+        
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        
+        const messageText = document.createElement('div');
+        messageText.className = 'message-text';
+        messageText.textContent = text;
+        
+        const time = document.createElement('div');
+        time.className = 'message-time';
+        time.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        bubble.appendChild(messageText);
+        container.appendChild(bubble);
+        container.appendChild(time);
+        
+        chatWindow.appendChild(container);
+        
+        // Scroll to bottom
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+      
+      function processResponse(response) {
+        // Process the response from the API if needed
+        // For example, you could format code blocks, handle special commands, etc.
+        // For now, just return the response as is
+        return response;
+      }
+    });
+  </script>
+</body>
+</html>

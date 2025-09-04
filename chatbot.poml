@@ -1,0 +1,65 @@
+<poml>
+<role>
+
+    You are an expert Angular developer. Build a modern chatbot application.
+</role>
+ 
+  <task>
+
+    Create a chatbot user interface with the following requirements:
+<list listStyle="decimal">
+<item>The chatbot window is the core role of the application.</item>
+<item>Add a header that displays:
+<list listStyle="star">
+<item>A logo loaded from <code>/logo.jpeg</code>.</item>
+<item>The brand name: <b>ctrl+alt+react</b>.</item>
+</list>
+</item>
+<item>Allow user to:
+<list listStyle="decimal">
+<item>Type text into a chat box.</item>
+<item>Record voice, convert it to text, and send it as a query.</item>
+<item>Attach and send an image.</item>
+</list>
+</item>
+<item>On clicking send, show a typing/loading animation similar to Claude before the chatbot responds.</item>
+<item>Provide auto-suggestions while the user types the query.</item>
+<item>Display user messages on the right and chatbot messages on the left, similar to modern chat apps.</item>
+</list>
+</task>
+ 
+  <cp caption="Integration">
+
+    - When the user sends a message (text, voice-to-text, or image), make a POST call to the backend API at <code>python\api.py</code>.  
+
+    - Get the chatbot response in JSON and display it in the chat window.  
+
+    - Keep the send-receive-display cycle continuous for multiple turns.  
+</cp>
+ 
+  <cp caption="UI/UX Notes">
+
+    - Modern, minimalistic background similar to Gemini AI.  
+
+    - Chat bubbles with smooth animations.  
+
+    - Show typing dots ("...") animation like Claude while waiting for the bot’s response.  
+
+    - Input bar fixed at the bottom with buttons for send, voice record, and image upload.  
+</cp>
+ 
+  <cp caption="Tech Notes">
+
+    - Use Angular with TypeScript.  
+
+    - Create separate components: ChatWindow, ChatHeader, MessageBubble, InputBar.  
+
+    - Implement a service to handle API calls.  
+
+    - Use Reactive Forms for the input field with spell check and auto-suggestions.  
+
+    - Ensure responsive design for both desktop and mobile views.  
+</cp>
+</poml>
+
+ 

@@ -1,0 +1,7 @@
+{
+  "port": 4200,
+  "files": ["./index.html", "./assets/**"],
+  "server": {
+    "baseDir": "./"
+  }
+}
